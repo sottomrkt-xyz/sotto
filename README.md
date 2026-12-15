@@ -16,5 +16,3 @@ Live: https://www.sottomrkt.xyz
 ## Run
 
 Static site plus Vercel functions in `api/`. Deploy the folder to Vercel. No server signing keys are used.
-
-The three PNG app icons used by the live site are not included in this text snapshot.
