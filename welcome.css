@@ -1,0 +1,40 @@
+#wlc{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,16,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+#wlc.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+html.wlc-lock,html.wlc-lock body{overflow:hidden}
+.wlc-card{position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow:auto;background:var(--card,#fff);border:1px solid var(--rule);border-radius:28px;padding:28px;box-shadow:0 40px 90px -30px rgba(17,17,16,.55);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+#wlc.on .wlc-card{transform:none}
+.wlc-card::before{content:"";position:absolute;right:-90px;top:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(109,78,240,.18),transparent);pointer-events:none}
+.wlc-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;position:relative}
+.wlc-mk{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#111110;color:#f6f5f1}
+.wlc-mk svg{width:24px;height:24px}
+.wlc-pill{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--rule);border-radius:99px;padding:7px 11px;background:var(--soft)}
+#wlc h2{font-size:30px;letter-spacing:-.04em;line-height:1.1;margin:0 0 8px;position:relative}
+#wlc h2 em{font-style:normal;background:linear-gradient(92deg,#2a44d6,#6d4ef0 55%,#0f7f58);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wlc-sub{margin:0 0 18px;color:var(--ink2);font-size:14.5px;line-height:1.55;position:relative}
+#wlc #attestBox ul{list-style:none;margin:0;padding:6px;border:1px solid var(--rule);border-radius:18px;background:var(--soft);display:grid;gap:2px}
+#wlc #attestBox li{position:relative;padding:9px 10px 9px 36px;font-size:13.5px;line-height:1.45;color:var(--ink2);border-radius:12px}
+#wlc #attestBox li::before{content:"";position:absolute;left:10px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--up-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230f7f58' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#wlc label.check{margin:18px 0 16px;padding:14px 16px;border:1px solid var(--rule);border-radius:16px;font-size:14px;line-height:1.5;cursor:pointer;transition:border-color .2s,background .2s}
+#wlc label.check:has(input:checked){border-color:#111110;background:#fff}
+#wlc label.check a{color:var(--accent)}
+#wlc #attestBtn{width:100%;justify-content:center;padding:15px 20px;font-size:15.5px;border-radius:14px}
+#wlc #attestBtn:not(:disabled){background:linear-gradient(135deg,#2a44d6,#6d4ef0);border-color:transparent;color:#fff;box-shadow:0 14px 30px -14px rgba(76,74,230,.8)}
+#wlc #attestBox>.note{font-size:12.5px;line-height:1.5;color:var(--ink3);margin-top:12px!important;text-align:center}
+.wlc-skip{display:block;margin:10px auto 0;background:none;border:0;font:500 13.5px var(--sans);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.wlc-skip:hover{color:var(--ink)}
+.wlc-re{margin-top:18px}
+@media(max-width:560px){
+ #wlc{align-items:flex-end;padding:0}
+ .wlc-card{max-width:none;border-radius:26px 26px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));max-height:92dvh;transform:translateY(40px)}
+ .wlc-card::after{content:"";position:absolute;left:50%;top:9px;width:40px;height:4px;border-radius:4px;background:var(--rule);transform:translateX(-50%)}
+ #wlc h2{font-size:26px}
+ .wlc-h{margin:6px 0 14px}.wlc-mk{width:40px;height:40px;border-radius:12px}
+ .wlc-sub{font-size:14px;margin-bottom:14px}
+ #wlc #attestBox ul{max-height:31dvh;overflow:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);padding-bottom:22px}
+ #wlc #attestBox li{font-size:13px;padding:7px 8px 7px 32px}
+ #wlc #attestBox li::before{left:8px;top:8px}
+ #wlc label.check{margin:14px 0 12px;padding:12px 14px;font-size:13.5px}
+ #wlc #attestBox>.note{font-size:11.5px;margin-top:10px!important}
+ .wlc-skip{margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){#wlc,.wlc-card{transition:none}}

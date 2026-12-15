@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sotto | Stock &amp; token markets on Robinhood Chain</title>
+<meta name="description" content="Non-custodial spot routing for Robinhood stock tokens against USDG on Robinhood Chain, through existing Uniswap v3 pools. Privacy features are not live.">
+<meta name="theme-color" content="#f6f5f1">
+<meta property="og:type" content="website"><meta property="og:title" content="Sotto | Stock &amp; token markets on Robinhood Chain"><meta property="og:description" content="Non-custodial spot routing for 14 Robinhood stock tokens against USDG, through existing Uniswap v3 pools.">
+<meta property="og:url" content="https://sottomrkt.xyz/"><meta property="og:site_name" content="Sotto"><meta property="og:image" content="https://www.sottomrkt.xyz/api/og?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sotto: Stock and Token markets on Robinhood Chain mainnet">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sottomarketxyz"><meta name="twitter:title" content="Sotto | Stock &amp; token markets on Robinhood Chain"><meta name="twitter:description" content="Non-custodial spot routing for 14 Robinhood stock tokens against USDG, through existing Uniswap v3 pools."><meta name="twitter:image" content="https://www.sottomrkt.xyz/api/og?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111110'/%3E%3Crect x='6' y='6' width='20' height='20' rx='5.5' fill='none' stroke='%23f6f5f1' stroke-width='2.2'/%3E%3Crect x='14.5' y='14.5' width='8' height='8' rx='2' fill='%23f6f5f1'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="steps.css">
+<link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="tidy.css">
+</head>
+<body>
+<div class="bar"><span class="dot"></span><span>Live on Robinhood Chain mainnet<span class="hs"> · spot routing for 14 stock tokens</span></span><a href="#markets">Open markets →</a></div>
+<header id="nav">
+  <a class="logo" href="#top"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.2" y="2.2" width="27.6" height="27.6" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="10.5" height="10.5" rx="2.6" fill="currentColor"/></svg>sotto</a>
+  <nav>
+    <a href="#markets">Markets</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/terms">Security &amp; terms</a>
+  </nav>
+  <button class="btn" id="walletBtn" type="button" disabled>Connect wallet</button>
+  <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div id="mnav"><a href="#markets">Markets</a><a href="#portfolio">Portfolio</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/terms">Security &amp; terms</a></div>
+
+<main id="top">
+  <header id="hero">
+    <canvas id="aur" aria-hidden="true"></canvas>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 class="rv">Stock &amp; <em>Token markets</em></h1>
+      <p class="sub rv">Trade Robinhood stock tokens against USDG from your own wallet. Sotto routes every order through existing Uniswap v3 pools, holds nothing, and refuses quotes that drift from the reference price.</p>
+      <div class="ctr rv"><a class="btn lg" href="#markets">Open markets <span aria-hidden="true">→</span></a><a class="btn lt lg" href="#how">How it works</a></div>
+      <div class="facts rv">
+        <div class="fact"><b>14</b><span>Verified spot markets</span></div>
+        <div class="fact"><b>0%</b><span>Sotto fee</span></div>
+        <div class="fact"><b>2%</b><span>Max quote deviation</span></div>
+        <div class="fact"><b>100%</b><span>Non-custodial</span></div>
+      </div>
+    </div>
+    <div class="marquee rv" aria-label="Supported tokens"><div class="track" id="strip"></div></div>
+  </header>
+
+  <section id="features" class="sec"><div class="wrap">
+    <div class="head rv"><span class="kicker">Why Sotto</span><h2>Built to keep you <em>in control</em></h2><p class="lead">A thin, careful interface on top of existing liquidity. No vault, no custody, no surprises in what you sign.</p></div>
+    <div class="grid4">
+      <div class="feat rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Self-custody, always</h3><p>Orders go from your wallet to the Uniswap router and back. Sotto deploys no contract in the path and can never move your funds.</p></div>
+      <div class="feat rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Reference-price guard</h3><p>The best pool quote must sit within 2% of Robinhood's token mid, fee included, or the order is refused before you can sign.</p></div>
+      <div class="feat rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Exact approvals</h3><p>Token approvals cover the exact order amount, never unlimited. Every order carries a minimum received and a five-minute deadline.</p></div>
+      <div class="feat rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><h3>Best of four fee tiers</h3><p>Each order is quoted live across all four Uniswap v3 fee tiers and checked with an on-chain pre-flight call from your address.</p></div>
+    </div>
+  </div></section>
+
+  <section id="how" class="sec soft"><div class="wrap">
+    <div class="head rv"><span class="kicker">How it works</span><h2>Three steps to <em>a swap</em></h2><p class="lead">Nothing is broadcast until your wallet signs it, and nothing is signed until the guards pass.</p></div>
+    <ol class="steps">
+      <li class="rv"><div class="s-top"><span class="n">01</span><span class="s-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 10h18"/></svg></span></div><span class="s-k">Step 01</span><h3>Confirm and connect</h3><p>Confirm the eligibility statement, then connect a wallet on Robinhood Chain (4663). Balances are read straight from chain.</p><div class="s-ch"><span>Chain 4663</span><span>On-chain balances</span></div></li>
+      <li class="rv"><div class="s-top"><span class="n">02</span><span class="s-ic"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span></div><span class="s-k">Step 02</span><h3>Get a live quote</h3><p>Pick a token and amount. Sotto quotes every fee tier, compares against the reference mid and shows the minimum you will receive.</p><div class="s-ch"><span>4 fee tiers</span><span>2% guard</span></div></li>
+      <li class="rv"><div class="s-top"><span class="n">03</span><span class="s-ic"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span></div><span class="s-k">Step 03</span><h3>Review and swap</h3><p>Approve the exact amount if needed, then swap through SwapRouter02. Your receipt links straight to the block explorer.</p><div class="s-ch"><span>Exact approval</span><span>5 min deadline</span></div></li>
+    </ol>
+  </div></section>
+
+  <section id="markets" class="sec"><div class="wrap">
+    <div class="head rv">
+      <span class="kicker">Spot markets</span><h2>Trade stock tokens</h2>
+      <p class="lead">Reference prices are Robinhood token bid/ask quotes per whole token, multiplier included, not pool prices. Pools trade around the clock; when the stock market is closed the reference is frozen and the next open can gap away from it.</p>
+      <span class="pill" id="sessionPill">Checking availability…</span>
+    </div>
+    <div class="gate" id="gateBox">
+      <h3 id="gateTitle">Checking availability…</h3>
+      <p class="note" id="gateText">Stock tokens are restricted products. Markets and quotes are shown only where this interface may serve them, and only after the eligibility statement below. The terms are always readable on the Security &amp; terms page.</p>
+      <div id="attestBox" hidden>
+        <ul>
+          <li>I am not a U.S. person, and I am not acting for the account or benefit of one.</li>
+          <li>I am not in the United States, Canada, the United Kingdom, Switzerland, or any other restricted jurisdiction.</li>
+          <li>I am not a Prohibited Investor, including an investor in Cuba, Belarus, Iran, North Korea, Russia, Syria, Ukraine, South Sudan, Sudan, Myanmar or Venezuela.</li>
+          <li>Buying and holding these tokens is permitted for me under the law that applies to me.</li>
+          <li>I am not using a VPN or any other means to get around these restrictions.</li>
+          <li>I understand these are high-risk tokenised debt securities, not shares, and I can lose everything I put in.</li>
+        </ul>
+        <label class="check" for="attestCheck"><input type="checkbox" id="attestCheck"><span>I confirm every statement above and accept the <a href="/terms">Terms &amp; risks</a> (version 2026-12-15).</span></label>
+        <button class="btn" id="attestBtn" type="button" disabled>Confirm and view markets</button>
+        <p class="note" style="margin-top:14px">This is your own statement, stored only in this browser with its version. It is not identity verification, and confirming something untrue does not make an order permitted.</p>
+      </div>
+    </div>
+    <div class="trade-grid" id="tradeGrid" hidden>
+      <div class="tcard">
+        <div class="tcard-h"><h3>All markets</h3><span>vs USDG · Uniswap v3</span></div>
+        <div class="tscroll"><table aria-label="Spot markets">
+          <thead><tr><th>Token</th><th>Reference mid</th><th>Multiplier</th><th>Status</th></tr></thead>
+          <tbody id="marketRows"><tr><td colspan="4" class="empty">Loading markets…</td></tr></tbody>
+        </table></div>
+        <p class="note" id="marketNote"></p>
+      </div>
+      <aside class="panel" id="tradePanel" aria-label="Spot order">
+        <div id="panelHead"><span id="panelMark"></span><h3 id="panelTitle">Spot order</h3></div>
+        <p class="sub">Uniswap v3 · SwapRouter02 · exact approval only</p>
+        <div class="seg" role="group" aria-label="Side">
+          <button type="button" id="buyBtn" aria-pressed="true">Buy</button>
+          <button type="button" id="sellBtn" aria-pressed="false">Sell</button>
+        </div>
+        <label for="tokenSel">Stock token</label>
+        <select id="tokenSel"></select>
+        <label for="amountIn" id="amountLabel">You pay · USDG</label>
+        <input id="amountIn" type="text" inputmode="decimal" autocomplete="off" placeholder="100">
+        <div class="bal"><span id="balanceLine">Connect a wallet to see balances.</span><button type="button" id="maxBtn" hidden>Use max</button></div>
+        <label for="slipSel">Slippage tolerance</label>
+        <select id="slipSel">
+          <option value="10">0.10%</option>
+          <option value="50" selected>0.50%</option>
+          <option value="100">1.00%</option>
+        </select>
+        <div class="quotebox" id="quoteBox" hidden></div>
+        <div class="msg" id="panelMsg" role="status"></div>
+        <div class="stack">
+          <button class="btn lt wide" id="quoteBtn" type="button">Get live quote</button>
+          <button class="btn wide" id="reviewBtn" type="button" disabled>Review order</button>
+        </div>
+      </aside>
+    </div>
+  </div></section>
+
+  <section id="portfolio" class="sec soft"><div class="wrap">
+    <div class="head rv"><span class="kicker">Wallet</span><h2>Portfolio</h2></div>
+    <div class="pcard" id="portfolioBody"><p class="note">Connect a wallet on Robinhood Chain to read your USDG and listed stock-token balances. Balances are read from chain; values use the reference mid and are not a promise of what a pool will pay.</p></div>
+  </div></section>
+
+  <section class="band" aria-label="Key numbers"><div class="wrap">
+    <div class="nums">
+      <div class="rv"><b>14</b><span>stock tokens routed</span></div>
+      <div class="rv"><b>4</b><span>Uniswap v3 fee tiers quoted</span></div>
+      <div class="rv"><b>1,000</b><span>USDG cap per order (500 for COIN)</span></div>
+      <div class="rv"><b>5 min</b><span>deadline on every swap</span></div>
+    </div>
+  </div></section>
+
+  <section id="faq" class="sec"><div class="wrap narrow">
+    <div class="head rv"><span class="kicker">FAQ</span><h2>Questions, <em>answered</em></h2></div>
+    <div class="faq rv">
+      <details><summary>What is Sotto?</summary><p>An independent, non-custodial web interface that routes spot orders for Robinhood stock tokens against USDG through existing Uniswap v3 pools on Robinhood Chain. It holds no funds and deploys no contract in the order path.</p></details>
+      <details><summary>Does Sotto charge a fee?</summary><p>No Sotto fee. You still pay the Uniswap pool fee shown in review and network gas.</p></details>
+      <details><summary>Why can't I see any markets?</summary><p>Stock tokens are restricted products. Markets are not served to restricted jurisdictions or where location cannot be verified, and only appear after you confirm the eligibility statement.</p></details>
+      <details><summary>Is one token equal to one share?</summary><p>Not always. The issuer applies a multiplier for dividends and corporate actions, and the token gives economic exposure only, with no shareholder rights.</p></details>
+      <details><summary>Is the interface audited?</summary><p>No. The interface is unaudited. Always check the review screen and your wallet prompt before signing.</p></details>
+      <details><summary>Is there a SOTTO token?</summary><p>No. There is no SOTTO token. Anyone offering one is not Sotto.</p></details>
+    </div>
+  </div></section>
+
+  <section class="cta-wrap"><div class="wrap">
+    <div class="cta rv">
+      <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2>Trade stock tokens from <em>your own wallet</em></h2>
+      <p>Fourteen markets, live quotes, and guards on every order. Nothing moves until you sign.</p>
+      <div class="ctr"><a class="btn inv lg" href="#markets">Open markets <span aria-hidden="true">→</span></a><a class="btn ghost lg" href="https://x.com/sottomarketxyz" target="_blank" rel="noopener">Follow on X</a></div>
+    </div>
+  </div></section>
+
+</main>
+
+<footer><div class="wrap"><div class="fg">
+  <div>
+    <a class="logo" href="#top"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.2" y="2.2" width="27.6" height="27.6" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="10.5" height="10.5" rx="2.6" fill="currentColor"/></svg>sotto</a>
+    <p>Independent, non-custodial spot routing for stock tokens on Robinhood Chain. Not affiliated with Robinhood or Uniswap. No SOTTO token.</p>
+  </div>
+  <div><h4>Product</h4><a href="#markets">Markets</a><a href="#portfolio">Portfolio</a><a href="/terms#status">Status</a></div>
+  <div><h4>Learn</h4><a href="#how">How it works</a><a href="/terms#security">Security &amp; risk</a><a href="#faq">FAQ</a><a href="https://docs.robinhood.com/chain/stock-tokens/" target="_blank" rel="noopener">Stock token docs</a></div>
+  <div><h4>More</h4><a href="/terms">Terms &amp; risks</a><a href="/privacy">Privacy</a><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Explorer</a><a href="https://x.com/sottomarketxyz" target="_blank" rel="noopener">X</a></div>
+</div>
+<div class="rk"><span>© 2026 Sotto</span><span>Robinhood Chain mainnet. Stock tokens are high-risk tokenised debt securities issued by Robinhood Assets (Jersey) Limited, restricted in several jurisdictions. Every order is a public on-chain transaction from your wallet. The interface is unaudited. Not financial advice. Company names and logos belong to their owners.</span></div>
+</div></footer>
+
+<div id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Review order</h3>
+    <p class="sub" id="modalSub"></p>
+    <div id="modalBody"></div>
+    <div class="msg" id="modalMsg" role="status"></div>
+    <div class="stack" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="logos.js"></script>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+<script src="look.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

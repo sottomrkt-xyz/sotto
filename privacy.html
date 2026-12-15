@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy | Sotto</title>
+<meta name="description" content="What the Sotto interface stores, what it reads, and which other services see your data.">
+<meta name="theme-color" content="#f6f5f1">
+<meta property="og:type" content="website"><meta property="og:title" content="Privacy | Sotto"><meta property="og:description" content="Non-custodial spot routing for 14 Robinhood stock tokens against USDG, through existing Uniswap v3 pools.">
+<meta property="og:url" content="https://sottomrkt.xyz/privacy"><meta property="og:site_name" content="Sotto"><meta property="og:image" content="https://www.sottomrkt.xyz/api/og?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sotto: Stock and Token markets on Robinhood Chain mainnet">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sottomarketxyz"><meta name="twitter:title" content="Sotto | Stock &amp; token markets on Robinhood Chain"><meta name="twitter:description" content="Non-custodial spot routing for 14 Robinhood stock tokens against USDG, through existing Uniswap v3 pools."><meta name="twitter:image" content="https://www.sottomrkt.xyz/api/og?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111110'/%3E%3Crect x='6' y='6' width='20' height='20' rx='5.5' fill='none' stroke='%23f6f5f1' stroke-width='2.2'/%3E%3Crect x='14.5' y='14.5' width='8' height='8' rx='2' fill='%23f6f5f1'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="tidy.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<div class="bar"><span class="dot"></span><span>Live on Robinhood Chain mainnet<span class="hs"> · spot routing for 14 stock tokens</span></span><a href="/#markets">Open markets →</a></div>
+<header id="nav">
+  <a class="logo" href="/"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.2" y="2.2" width="27.6" height="27.6" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="10.5" height="10.5" rx="2.6" fill="currentColor"/></svg>sotto</a>
+  <nav>
+    <a href="/#markets">Markets</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="/terms">Security &amp; terms</a>
+  </nav>
+  <a class="btn" href="/#markets">Open app</a>
+  <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div id="mnav"><a href="/#markets">Markets</a><a href="/#portfolio">Portfolio</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="/terms">Security &amp; terms</a></div>
+
+<main>
+  <header class="tp-hero"><div class="tp-bg" aria-hidden="true"></div><div class="wrap">
+    <div class="crumb"><a href="/">Sotto</a><span>/</span><span>Privacy</span></div>
+    <span class="hpill"><i></i>DOCS · UPDATED 2026-12-15</span>
+    <h1 style="margin-top:18px">Privacy, <em>in plain words</em></h1>
+    <p class="lead">Sotto has no accounts, sets no cookies and runs no analytics or ad trackers. This page lists exactly what the interface touches, and who else sees what.</p>
+  </div></header>
+  <div class="wrap tp-grid">
+    <aside class="toc"><h4>On this page</h4><nav><a href="#summary"><span>01</span>Summary</a><a href="#location"><span>02</span>Location check</a><a href="#browser"><span>03</span>Stored in your browser</a><a href="#wallet"><span>04</span>Wallet and chain reads</a><a href="#third-parties"><span>05</span>Other services</a><a href="#changes"><span>06</span>Changes and contact</a></nav>
+      <div class="help">Questions? Message <a href="https://x.com/sottomarketxyz" target="_blank" rel="noopener">@sottomarketxyz</a> on X. Nobody from Sotto will ever ask for your seed phrase or private key.</div></aside>
+    <article>
+      <section class="tsec" id="summary"><div class="tnum">01</div><div><h2>Summary</h2><p>There is no sign-up, no email, no name and no identity check. Sotto's server code keeps no database of visitors and does not sell or share personal data. The site is hosted on Vercel, which, like any host, processes your IP address and request details to serve the page and may keep operational logs under its own policy.</p></div></section>
+      <section class="tsec" id="location"><div class="tnum">02</div><div><h2>Location check</h2><p>Stock tokens are restricted products, so market data is gated by country. Vercel's edge derives a two-letter country code from your IP address, and Sotto reads only that code to decide whether markets may be shown. Sotto does not store the code or your IP address. This check is not identity verification, and using a VPN to get around it is not permitted.</p></div></section>
+      <section class="tsec" id="browser"><div class="tnum">03</div><div><h2>Stored in your browser</h2><p>Two small entries, both on your device only, never sent to a Sotto database. Local storage keeps <span class="addr">sotto.attestation</span>: the terms version you confirmed and when. Session storage keeps <span class="addr">sotto.wlc.skip</span> if you choose to browse without confirming, and it clears when the tab closes. Clearing site data in your browser removes both.</p></div></section>
+      <section class="tsec" id="wallet"><div class="tnum">04</div><div><h2>Wallet and chain reads</h2><p>Connecting a wallet shares your public address with this page so it can read balances and quote orders. Those read-only calls go through Sotto's <span class="addr">/api/rpc</span> proxy to a public Robinhood Chain RPC provider (Pinax by default), which receives the call data, including your address. Sotto never sees your private key or seed phrase and cannot sign for you. Every transaction you sign is public on Robinhood Chain and permanently linked to your address.</p></div></section>
+      <section class="tsec" id="third-parties"><div class="tnum">05</div><div><h2>Other services</h2><p>Fonts load from Google Fonts, so Google receives your IP address when the page loads. Reference prices are fetched by Sotto's server from Robinhood's public endpoints, with no personal data attached. Links to Blockscout, X and Robinhood documentation open those sites under their own privacy policies. Your wallet app has its own policy too.</p></div></section>
+      <section class="tsec" id="changes"><div class="tnum">06</div><div><h2>Changes and contact</h2><p>If what the interface collects changes, this page is updated first and its date changes. For questions, message <a href="https://x.com/sottomarketxyz" target="_blank" rel="noopener">@sottomarketxyz</a> on X. For the rules that apply to trading, see <a href="/terms">Security &amp; terms</a>.</p></div></section>
+      <div class="tp-cta"><div class="acts"><a class="btn lg" href="/#markets">Open markets <span aria-hidden="true">→</span></a><a class="btn lt lg" href="/terms">Security &amp; terms</a></div></div>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><div class="fg">
+  <div>
+    <a class="logo" href="/"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.2" y="2.2" width="27.6" height="27.6" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="10.5" height="10.5" rx="2.6" fill="currentColor"/></svg>sotto</a>
+    <p>Independent, non-custodial spot routing for stock tokens on Robinhood Chain. Not affiliated with Robinhood or Uniswap. No SOTTO token.</p>
+  </div>
+  <div><h4>Product</h4><a href="/#markets">Markets</a><a href="/#portfolio">Portfolio</a><a href="/terms#status">Status</a></div>
+  <div><h4>Learn</h4><a href="/#how">How it works</a><a href="/terms#security">Security &amp; risk</a><a href="/#faq">FAQ</a><a href="https://docs.robinhood.com/chain/stock-tokens/" target="_blank" rel="noopener">Stock token docs</a></div>
+  <div><h4>More</h4><a href="/terms">Terms &amp; risks</a><a href="/privacy">Privacy</a><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Explorer</a><a href="https://x.com/sottomarketxyz" target="_blank" rel="noopener">X</a></div>
+</div>
+<div class="rk"><span>© 2026 Sotto</span><span>Robinhood Chain mainnet. Stock tokens are high-risk tokenised debt securities issued by Robinhood Assets (Jersey) Limited, restricted in several jurisdictions. Every order is a public on-chain transaction from your wallet. The interface is unaudited. Not financial advice. Company names and logos belong to their owners.</span></div>
+</div></footer>
+<script src="docs.js"></script>
+</body>
+</html>
