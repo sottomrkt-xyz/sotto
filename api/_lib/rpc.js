@@ -33,12 +33,12 @@ function validateCallObject(o, method) {
   return clean;
 }
 
-function validateOne(req, i) {
+function validateOne(req, i, blockTag) {
   if (!req || typeof req !== 'object') throw new RpcError(400, 'request ' + i + ' is not an object');
   if (!ALLOWED.has(req.method)) throw new RpcError(403, 'method not allowed: ' + String(req.method).slice(0, 64));
   const params = Array.isArray(req.params) ? req.params : [];
   let cleanParams;
-  if (req.method === 'eth_call') cleanParams = [validateCallObject(params[0], 'eth_call'), 'latest'];
+  if (req.method === 'eth_call') cleanParams = [validateCallObject(params[0], 'eth_call'), blockTag];
   else if (req.method === 'eth_estimateGas') cleanParams = [validateCallObject(params[0], 'eth_estimateGas')];
   else cleanParams = [];
   return { jsonrpc: '2.0', id: i, method: req.method, params: cleanParams };
@@ -72,11 +72,15 @@ async function verifyChain(fetchImpl) {
 
 // body: one {method, params} or an array of them. Returns results in order:
 // [{result} | {error:{code,message}}]. A reverting eth_call is a normal
-// per-item error (thin pools revert), not a proxy failure.
-async function handle(body, fetchImpl = fetch) {
+// per-item error (thin pools revert), not a proxy failure. blockTag is
+// server-internal only (the /api/rpc route never passes it): it lets a
+// server read pin every eth_call to one block, so a set of balances is a
+// single-block snapshot instead of reads smeared across blocks.
+async function handle(body, fetchImpl = fetch, blockTag = 'latest') {
+  if (blockTag !== 'latest' && !/^0x[0-9a-fA-F]+$/.test(blockTag)) throw new RpcError(400, 'bad block tag');
   const list = Array.isArray(body) ? body : [body];
   if (!list.length || list.length > MAX_BATCH) throw new RpcError(400, 'batch must hold 1-' + MAX_BATCH + ' reads');
-  const payload = list.map(validateOne);
+  const payload = list.map((req, i) => validateOne(req, i, blockTag));
   await verifyChain(fetchImpl);
   const j = await upstream(fetchImpl, payload.length === 1 ? payload[0] : payload);
   const rows = Array.isArray(j) ? j : [j];

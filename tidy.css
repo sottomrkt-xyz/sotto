@@ -28,3 +28,14 @@ footer .rk{gap:24px}
  .cta .ctr .btn{justify-content:center}
 }
 @media(max-width:640px){.tp-cta .acts .btn{gap:8px;padding-left:14px;padding-right:14px;white-space:nowrap}}
+
+/* pool balances */
+.liqcard{margin-top:24px}
+#liqTable tbody tr{cursor:default}
+#liqTable .liqna{color:var(--ink3);font-size:13.5px}
+@media(max-width:920px){#liqTable th:nth-child(3),#liqTable td:nth-child(3){display:table-cell}}
+@media(max-width:640px){
+ #liqTable th{letter-spacing:.06em;line-height:1.35}
+ #liqTable td.m{font-size:13px;white-space:nowrap}
+ #liqTable .co{display:none}
+}

@@ -46,6 +46,7 @@ function showGate(kind, title, text) {
   state.access = kind;
   $('gateBox').hidden = kind === 'allowed';
   $('tradeGrid').hidden = kind !== 'allowed';
+  $('liqCard').hidden = kind !== 'allowed';
   $('attestBox').hidden = kind !== 'attest';
   $('walletBtn').disabled = kind !== 'allowed';
   if (title) $('gateTitle').textContent = title;
@@ -84,6 +85,7 @@ async function checkEligibility() {
 async function allow() {
   showGate('allowed');
   $('sessionPill').textContent = 'Loading reference prices…';
+  loadLiquidity(); // independent read; it renders its own unavailable state
   try { await loadPrices(); }
   catch (e) {
     $('marketRows').innerHTML = '<tr><td colspan="4" class="empty">Reference prices unavailable right now. Markets are not priced from anywhere else.</td></tr>';
@@ -148,6 +150,43 @@ function renderMarkets() {
   $('marketNote').textContent = state.unavailable.length
     ? 'Unavailable right now: ' + state.unavailable.map((u) => u.symbol + ' (' + u.reason + ')').join(', ') + '.'
     : 'MSTR is not listed: its only usable pool charges 1% and priced well away from the reference when checked.';
+}
+
+// ---- pool balances ----
+// Exactly what the chain returned: raw pool balances summed per pair,
+// rounded only for display. No dollar value, no TVL, and a failed read
+// shows unavailable instead of an older number.
+function fmtRaw(raw, decimals) {
+  const v = BigInt(raw), drop = 10n ** BigInt(decimals - 2);
+  const cents = (v + drop / 2n) / drop; // round half up to two decimals
+  return (cents / 100n).toLocaleString('en-US') + '.' + String(cents % 100n).padStart(2, '0');
+}
+async function loadLiquidity() {
+  try {
+    requireAllowed();
+    const r = await apiFetch('/api/liquidity', { headers: gateHeaders() });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (j.code && j.code.startsWith('geo_')) showGate('blocked', 'These markets are not available here.', 'The server refused market data for this location. The Security & terms page remains readable.');
+      throw new Error(j.error || 'pool balances unavailable');
+    }
+    const bySym = new Map((j.markets || []).map((m) => [m.symbol, m]));
+    $('liqRows').innerHTML = L.TOKENS.map((t) => {
+      const m = bySym.get(t.symbol);
+      if (!m) return '<tr><td><span class="sym">' + t.symbol + '</span></td><td colspan="3" class="liqna">Unavailable</td></tr>';
+      return '<tr><td><span class="sym">' + t.symbol + '</span><span class="co">' + esc(t.name) + '</span></td>' +
+        '<td class="m">' + fmtRaw(m.usdgRaw, j.usdgDecimals) + '</td>' +
+        '<td class="m">' + fmtRaw(m.tokenRaw, t.decimals) + '</td>' +
+        '<td class="m">' + m.poolCount + '</td></tr>';
+    }).join('');
+    $('liqNote').textContent = 'Balances held by each pair\'s existing Uniswap v3 pools across the fee tiers Sotto quotes, read at block ' +
+      Number(j.blockNumber).toLocaleString('en-US') + ' (' + String(j.readAt || '').replace('T', ' ').slice(0, 19) +
+      ' UTC). Pool balances include out-of-range liquidity and uncollected fees, so they are not TVL and not the amount available to trade at the current price.';
+  } catch {
+    if (state.access !== 'allowed') return;
+    $('liqRows').innerHTML = '<tr><td colspan="4" class="empty">Pool balances unavailable right now. Nothing is shown in their place.</td></tr>';
+    $('liqNote').textContent = '';
+  }
 }
 
 // ---- wallet ----
